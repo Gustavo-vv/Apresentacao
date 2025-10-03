@@ -8,16 +8,16 @@ class PedidosController {
     public $pedidos;
     public $db;
     public function __construct() {
-        $this->db = Database::getInstance();
-        $this->pedidos = new Pedidos($this->db);
-    
+    $this->db = Database::getInstance();
+    $this->pedidos = new Pedidos($this->db);
 }
+
 // index|
     public function index(){
         $resultado = $this->pedidos->buscarPedidos();
         return $resultado;
     }   
-
+}
 
 // registrar 
 
@@ -28,4 +28,3 @@ class PedidosController {
 // deletar
 
 // chamada de api
-}

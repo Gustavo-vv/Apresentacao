@@ -1,5 +1,8 @@
 <?php
 
+namespace App\Koketsu\Models;
+use PDO;
+
 class ItensPedidos {
   private $id_itens_pedidos;
   private $id_pedido;

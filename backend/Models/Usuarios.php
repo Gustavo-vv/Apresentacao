@@ -1,5 +1,8 @@
 <?php
 
+namespace App\Koketsu\Models;
+use PDO;
+
 class Usuario {
   private $id_usuarios;
   private $nome_usuarios;

@@ -1,5 +1,8 @@
 <?php
 
+namespace App\Koketsu\Models;
+use PDO;
+
 class Produtos {
   private $id_produto;
   private $nome_produtos;
