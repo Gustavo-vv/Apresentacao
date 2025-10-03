@@ -3,9 +3,9 @@ use App\Koketsu\Models\Pedidos;
 use App\Koketsu\Models\Produtos;
 use App\Koketsu\Models\ItensPedidos;
 
-$usuario = new Pedidos($db);
-$endereco = new Produtos($db);
-$endereco = new ItensPedidos($db);
+$pedidoS = new Pedidos($db);
+$produtos = new Produtos($db);
+$itenspedidos = new ItensPedidos($db);
 
 //$usuario = new Usuario($db);
 $produto->inserirProduto(20);

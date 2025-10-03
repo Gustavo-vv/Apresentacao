@@ -3,6 +3,8 @@ namespace App\koketsu\Controles;
 
 use App\Koketsu\Models\Produtos;
 use App\Koketsu\Database\Database;
+use App\Koketsu\Core\View;
+use App\Koketsu\Core\Redirect;
 
 class ProdutosController {
     public $produtos;
@@ -18,14 +20,20 @@ class ProdutosController {
         return $resultado;
     }   
 
+  public function viewlistarProduto(){
+        $dados = $this->produtos->buscarProdutos();
+        view::render("produto/index",["produto" => $dados]);
+    }
 
-// registrar 
+     public function viewCriarProduto(){
+         view::render("produto/create");
+    }
+    public function viewEditarProduto(){
+         view::render("produto/edit");
+    }
 
-// login
+    public function viewexcluirProduto(){
+         view::render("produto/delete");
+    }
 
-// atualizar
-
-// deletar
-
-// chamada de api
-}
+    }

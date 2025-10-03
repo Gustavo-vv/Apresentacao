@@ -3,6 +3,9 @@ namespace App\koketsu\Controles;
 
 use App\Koketsu\Models\Pedidos;
 use App\Koketsu\Database\Database;
+use App\Koketsu\Core\View;
+use App\Koketsu\Core\Redirect;
+
 
 class PedidosController {
     public $pedidos;
@@ -17,14 +20,21 @@ class PedidosController {
         $resultado = $this->pedidos->buscarPedidos();
         return $resultado;
     }   
-}
 
-// registrar 
+     public function viewListarPedido(){
+        $dados = $this->pedidos->buscarPedidos();
+        view::render("pedido/index",["pedido" => $dados]);
+    }
 
-// login
+     public function viewCriarPedido(){
+         view::render("pedido/create");
+    }
+    public function viewEditarPedido(){
+         view::render("pedido/edit");
+    }
 
-// atualizar
+    public function viewexcluirPedido(){
+         view::render("pedido/delete");
+    }
 
-// deletar
-
-// chamada de api
+    }
