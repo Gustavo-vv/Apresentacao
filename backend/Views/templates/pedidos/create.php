@@ -1,5 +1,5 @@
 <div>Cadastro de Pedido</div>
-<form action="/backend/pedidos/salvar" method="post">
+<form action="/backend/pedido/salvar" method="post">
     <label for="id_cliente">Cliente:</label>
     <input type="number" id="id_cliente" name="id_cliente" required>
     <br>

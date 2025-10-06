@@ -3,7 +3,7 @@ use App\Koketsu\Models\Pedidos;
 use App\Koketsu\Models\Produtos;
 use App\Koketsu\Models\ItensPedidos;
 
-$pedidoS = new Pedidos($db);
+$pedidos = new Pedidos($db);
 $produtos = new Produtos($db);
 $itenspedidos = new ItensPedidos($db);
 

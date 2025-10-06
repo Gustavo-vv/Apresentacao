@@ -1,6 +1,6 @@
 
 <div>Sou o create de Produtos</div>
-<form action="/backend/produtos/salvar" method="post">
+<form action="/backend/produto/salvar" method="post">
     <label for="nome_produtos">Nome:</label>
     <input type="text" id="nome_produtos" name="nome_produtos" required>
     <br>

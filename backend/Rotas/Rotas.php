@@ -6,6 +6,7 @@ class Rotas
 {
     public static function get()
     {
+        var_dump("teste");
         return [ 
             "GET" => [
         // o caminho da URL    o nome do controlle e o metodo do controle 

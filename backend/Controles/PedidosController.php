@@ -1,5 +1,5 @@
 <?php
-namespace App\koketsu\Controles;
+namespace App\Koketsu\Controles;
 
 use App\Koketsu\Models\Pedidos;
 use App\Koketsu\Database\Database;
@@ -37,4 +37,11 @@ class PedidosController {
          view::render("pedido/delete");
     }
 
+     public function atualizarUsuario(){
+        echo "Atualizar usuario";
     }
+    public function deletarUsuario(){
+        echo "Deletar usuario";
+    }  
+
+}

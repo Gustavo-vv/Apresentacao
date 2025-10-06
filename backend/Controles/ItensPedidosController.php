@@ -1,5 +1,5 @@
 <?php
-namespace App\koketsu\Controles;
+namespace App\Koketsu\Controles;
 
 use App\Koketsu\Models\ItensPedidos;
 use App\Koketsu\Database\Database;
@@ -23,7 +23,8 @@ class ItensPedidosController {
     }   
      public function viewListarItemPedido(){
         $dados = $this->itenspedidos->buscarItensPedidos();
-        view::render("itenspedidos/index",["itenspedidos" => $dados]);
+        // view::render("itenspedidos/index",["itenspedidos" => $dados]);
+        var_dump("teste");
     }
 
      public function viewCriarItemPedido(){
@@ -36,6 +37,11 @@ class ItensPedidosController {
     public function viewexcluirItemPedido(){
          view::render("itenspedidos/delete");
     }
-
+ public function atualizarUsuario(){
+        echo "Atualizar usuario";
+    }
+    public function deletarUsuario(){
+        echo "Deletar usuario";
+    }  
 
 }
