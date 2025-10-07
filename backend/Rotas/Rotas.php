@@ -8,40 +8,43 @@ class Rotas
     {
         var_dump("teste");
         return [ 
-            "GET" => [
+             "GET" => [
         // o caminho da URL    o nome do controlle e o metodo do controle 
         //Itens pedidos
-        "/backend/itenspedidos" => "ItensPedidosController@index",
-        "/backend/itenspedidos/criar" => "ItensPedidosController@viewCriarItemPedido",
-        "/backend/itenspedidos/listar" => "ItensPedidosController@viewListarItemPedido",
-        "/backend/itenspedidos/editar" => "ItensPedidosController@viewEditarItemPedido",
-        "/backend/itenspedidos/excluir" => "ItensPedidosController@viewExcluirItemPedido",
+        "/itenspedidos" => "ItensPedidosController@index",
+        "/itenspedidos/criar" => "ItensPedidosController@viewCriarItemPedido",
+        "/itenspedidos/listar" => "ItensPedidosController@viewListarItemPedido",
+        "/itenspedidos/editar/{id}" => "ItensPedidosController@viewEditarItemPedido",
+        "/itenspedidos/excluir/{id}" => "ItensPedidosController@viewExcluirItemPedido",
+        "/itenspedidos/{id}/relatorio/{data1}/{data2}" => "ItensPedidosController@relatorioitenspedidos",
         //Pedidos
-        "/backend/pedido" => "PedidosController@index",
-        "/backend/pedido/criar" => "PedidosController@viewCriarPedido",
-        "/backend/pedido/listar" => "PedidosController@viewListarPedido",
-        "/backend/pedido/editar" => "PedidosController@viewEditarPedido",
-        "/backend/pedido/excluir" => "PedidosController@viewExcluirPedido",
+        "/pedido" => "PedidosController@index",
+        "/pedido/criar" => "PedidosController@viewCriarPedido",
+        "/pedido/listar" => "PedidosController@viewListarPedido",
+        "/pedido/editar/{id}" => "PedidosController@viewEditarPedido",
+        "/pedido/excluir/{id}" => "PedidosController@viewExcluirPedido",
+         "/pedido/{id}/relatorio/{data1}/{data2}" => "Pedidos@relatorioPedido",
         //Produtos
-        "/backend/produto" => "ProdutosController@index",
-        "/backend/produto/criar" => "ProdutosController@viewCriarProdutos",
-        "/backend/produto/listar" => "ProdutosController@viewListarProdutos",
-        "/backend/produto/editar" => "ProdutosController@viewEditarProdutos",
-        "/backend/produto/excluir" => "ProdutosController@viewExcluirProdutos",
+        "/produto" => "ProdutosController@index",
+        "/produto/criar" => "ProdutosController@viewCriarProdutos",
+        "/produto/listar" => "ProdutosController@viewListarProdutos",
+        "/produto/editar/{id}" => "ProdutosController@viewEditarProduto",
+        "/produto/excluir/{id}" => "ProdutosController@viewExcluirProdutos",
+        "/produto/{id}/relatorio/{data1}/{data2}" => "ProdutosController@relatorioProduto",
     ],
     "POST" => [
         //itens pedidos
-       "/backend/itenspedidos/salvar" => "ItensPedidosController@salvarItemPedido",
-       "/backend/itenspedidos/atualizar" => "ItensPedidosController@atualizarItemPedido",
-       "/backend/itenspedidos/deletar" => "ItensPedidosController@deletarItemPedido",
+       "/itenspedidos/salvar" => "ItensPedidosController@salvarItemPedido",
+       "/itenspedidos/atualizar/{id}" => "ItensPedidosController@atualizarItemPedido",
+       "/itenspedidos/deletar/{id}" => "ItensPedidosController@deletarItemPedido",
        //Pedidos
-         "/backend/pedido/salvar" => "PedidosController@salvarPedido",
-       "/backend/pedido/atualizar" => "PedidosController@atualizarPedido",
-       "/backend/pedido/deletar" => "PedidosController@deletarPedido",
+         "/pedido/salvar" => "PedidosController@salvarPedido",
+       "/pedido/atualizar/{id}" => "PedidosController@atualizarPedido",
+       "/pedido/deletar/{id}" => "PedidosController@deletarPedido",
        //produtos
-        "/backend/produto/salvar" => "ProdutosController@salvarProduto",
-       "/backend/produto/atualizar" => "ProdutosController@atualizarProduto",
-       "/backend/produto/deletar" => "ProdutosController@deletarProduto",
+        "/produto/salvar" => "ProdutosController@salvarProduto",
+       "/produto/atualizar/{id}" => "ProdutosController@atualizarProduto",
+       "/produto/deletar/{id}" => "ProdutosController@deletarProduto",
 
             ]
         ];

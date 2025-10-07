@@ -1,73 +1,68 @@
 <?php
 namespace App\Koketsu;
 require_once __DIR__ . '/../vendor/autoload.php';
-  if(!isset($_SESSION)){
+if (!isset($_SESSION)) {
             session_start();
         }
 use App\Koketsu\Rotas\Rotas;
+use Bramus\Router\Router;
 
+$router->setNamespace('\App\Koketsu\Controles');
+$router = new Router();
 $rotas = [ 
             "GET" => [
         // o caminho da URL    o nome do controlle e o metodo do controle 
         //Itens pedidos
-        "/backend/itenspedidos" => "ItensPedidosController@index",
-        "/backend/itenspedidos/criar" => "ItensPedidosController@viewCriarItemPedido",
-        "/backend/itenspedidos/listar" => "ItensPedidosController@viewListarItemPedido",
-        "/backend/itenspedidos/editar" => "ItensPedidosController@viewEditarItemPedido",
-        "/backend/itenspedidos/excluir" => "ItensPedidosController@viewExcluirItemPedido",
+        "/itenspedidos" => "ItensPedidosController@index",
+        "/itenspedidos/criar" => "ItensPedidosController@viewCriarItemPedido",
+        "/itenspedidos/listar" => "ItensPedidosController@viewListarItemPedido",
+        "/itenspedidos/editar/{id}" => "ItensPedidosController@viewEditarItemPedido",
+        "/itenspedidos/excluir/{id}" => "ItensPedidosController@viewExcluirItemPedido",
+        "/itenspedidos/{id}/relatorio/{data1}/{data2}" => "ItensPedidosController@relatorioitenspedidos",
         //Pedidos
-        "/backend/pedido" => "PedidosController@index",
-        "/backend/pedido/criar" => "PedidosController@viewCriarPedido",
-        "/backend/pedido/listar" => "PedidosController@viewListarPedido",
-        "/backend/pedido/editar" => "PedidosController@viewEditarPedido",
-        "/backend/pedido/excluir" => "PedidosController@viewExcluirPedido",
+        "/pedido" => "PedidosController@index",
+        "/pedido/criar" => "PedidosController@viewCriarPedido",
+        "/pedido/listar" => "PedidosController@viewListarPedido",
+        "/pedido/editar/{id}" => "PedidosController@viewEditarPedido",
+        "/pedido/excluir/{id}" => "PedidosController@viewExcluirPedido",
+         "/pedido/{id}/relatorio/{data1}/{data2}" => "Pedidos@relatorioPedido",
         //Produtos
-        "/backend/produto" => "ProdutosController@index",
-        "/backend/produto/criar" => "ProdutosController@viewCriarProdutos",
-        "/backend/produto/listar" => "ProdutosController@viewListarProdutos",
-        "/backend/produto/editar" => "ProdutosController@viewEditarProdutos",
-        "/backend/produto/excluir" => "ProdutosController@viewExcluirProdutos",
+        "/produto" => "ProdutosController@index",
+        "/produto/criar" => "ProdutosController@viewCriarProdutos",
+        "/produto/listar" => "ProdutosController@viewListarProdutos",
+        "/produto/editar/{id}" => "ProdutosController@viewEditarProduto",
+        "/produto/excluir/{id}" => "ProdutosController@viewExcluirProdutos",
+        "/produto/{id}/relatorio/{data1}/{data2}" => "ProdutosController@relatorioProduto",
     ],
     "POST" => [
         //itens pedidos
-       "/backend/itenspedidos/salvar" => "ItensPedidosController@salvarItemPedido",
-       "/backend/itenspedidos/atualizar" => "ItensPedidosController@atualizarItemPedido",
-       "/backend/itenspedidos/deletar" => "ItensPedidosController@deletarItemPedido",
+       "/itenspedidos/salvar" => "ItensPedidosController@salvarItemPedido",
+       "/itenspedidos/atualizar/{id}" => "ItensPedidosController@atualizarItemPedido",
+       "/itenspedidos/deletar/{id}" => "ItensPedidosController@deletarItemPedido",
        //Pedidos
-         "/backend/pedido/salvar" => "PedidosController@salvarPedido",
-       "/backend/pedido/atualizar" => "PedidosController@atualizarPedido",
-       "/backend/pedido/deletar" => "PedidosController@deletarPedido",
+         "/pedido/salvar" => "PedidosController@salvarPedido",
+       "/pedido/atualizar/{id}" => "PedidosController@atualizarPedido",
+       "/pedido/deletar/{id}" => "PedidosController@deletarPedido",
        //produtos
-        "/backend/produto/salvar" => "ProdutosController@salvarProduto",
-       "/backend/produto/atualizar" => "ProdutosController@atualizarProduto",
-       "/backend/produto/deletar" => "ProdutosController@deletarProduto",
+        "/produto/salvar" => "ProdutosController@salvarProduto",
+       "/produto/atualizar/{id}" => "ProdutosController@atualizarProduto",
+       "/produto/deletar/{id}" => "ProdutosController@deletarProduto",
 
             ]
         ];
 
-$metodohttp = $_SERVER ["REQUEST_METHOD"];
-$rota = $_SERVER ["REQUEST_URI"];
-// var_dump(array_key_exists($rota, $rotas[$metodohttp]));
-// var_dump($rota);
-if(!array_key_exists($rota, $rotas[$metodohttp])){
-    die("b");
-    http_response_code(404);
-    echo "Pagina não encontrada";
-    exit;
+
+
+foreach ($rotas as $metodoHttp => $rota){
+    foreach ($rota as $uri => $acao){
+        $metodoBramus = strtolower($metodoHttp);
+        $router->{$metodoBramus}($uri, $acao);
+    }
 }
 
-$partes = explode("@", $rotas[$metodohttp][$rota]);
+$router->set404(function() {
+    header($_SERVER['SERVER_PROTOCOL'] . ' 404 Not Found');
+    echo '404, Rota não Encontrada!';
+});
 
-$nomeController = $partes[0];
-
-$metodoController = $partes[1];
-$nomeCompletoController = "App\\Koketsu\\Controles\\". $nomeController;
-
-if(!class_exists($nomeCompletoController)){
-    http_response_code(500);
-    echo "O controlador não encontrado";
-    exit;
-}
-
-$controller = new $nomeCompletoController();
-$controller ->$metodoController();
+$router->run();

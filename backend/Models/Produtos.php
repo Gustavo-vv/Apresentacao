@@ -29,11 +29,11 @@ class Produtos {
   }
 
   // Buscar produto específico pelo ID
-  function buscarProdutoPorId($id_produto) {
+  function buscarProdutoPorId($id) {
     $sql = "SELECT * FROM tbl_produtos 
             WHERE id_produto = :id AND excluido_em IS NULL";
     $stmt = $this->db->prepare($sql);
-    $stmt->bindParam(':id', $id_produto);
+    $stmt->bindParam(':id_produto', $id);
     $stmt->execute();
     return $stmt->fetch(PDO::FETCH_ASSOC);
   }
