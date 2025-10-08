@@ -33,10 +33,10 @@ class ProdutosController {
     public function viewEditarProduto(int $id){
            $dados = $this->produtos->buscarProdutoPorId($id);
        var_dump($dados);
-       foreach($dados as $produtos){
-        $dados = $produtos;
-    }
-         view::render("produto/edit");
+    //    foreach($dados as $produtos){
+    //     $dados = $produtos;
+    // }
+         View::render('produto/edit', ['produto' => $dados]);
     }
 
     public function viewexcluirProduto(){

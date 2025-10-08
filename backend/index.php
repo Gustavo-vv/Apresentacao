@@ -7,8 +7,8 @@ if (!isset($_SESSION)) {
 use App\Koketsu\Rotas\Rotas;
 use Bramus\Router\Router;
 
-$router->setNamespace('\App\Koketsu\Controles');
 $router = new Router();
+$router->setNamespace('\App\Koketsu\Controles');
 $rotas = [ 
             "GET" => [
         // o caminho da URL    o nome do controlle e o metodo do controle 

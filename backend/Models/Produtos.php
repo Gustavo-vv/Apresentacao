@@ -30,13 +30,16 @@ class Produtos {
 
   // Buscar produto específico pelo ID
   function buscarProdutoPorId($id) {
-    $sql = "SELECT * FROM tbl_produtos 
-            WHERE id_produto = :id AND excluido_em IS NULL";
+    $sql = "SELECT * FROM tbl_produtos
+            WHERE id_produto = :id_produto AND excluido_em IS NULL";
+
     $stmt = $this->db->prepare($sql);
-    $stmt->bindParam(':id_produto', $id);
+    $stmt->bindParam(':id_produto', $id, PDO::PARAM_INT);
     $stmt->execute();
+
     return $stmt->fetch(PDO::FETCH_ASSOC);
-  }
+}
+
 
   // Inserir novo produto
   function inserirProduto($nome, $descricao, $preco, $estoque, $imagem, $id_categoria) {

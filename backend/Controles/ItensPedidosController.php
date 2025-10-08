@@ -17,31 +17,39 @@ class ItensPedidosController {
 
 // index|
 
-    public function index(){
-     $resultado = $this->itenspedidos->buscaritenspedidos();
-       var_dump($resultado);
+   public function index() {
+        $resultado = $this->itenspedidos->buscarItensPedidos();
+        return $resultado;
     }   
-     public function viewListarItemPedido(){
+
+
+    public function viewListarItemPedido() {
         $dados = $this->itenspedidos->buscarItensPedidos();
-        // view::render("itenspedidos/index",["itenspedidos" => $dados]);
-        var_dump("teste");
+        View::render("itenspedidos/index", ["itempedido" => $dados]);
     }
 
-     public function viewCriarItemPedido(){
-         view::render("itenspedidos/create");
-    }
-    public function viewEditarItemPedido(){
-         view::render("itenspedidos/edit");
+    public function viewCriarItemPedido() {
+        View::render("itenspedidos/create");
     }
 
-    public function viewexcluirItemPedido(){
-         view::render("itenspedidos/delete");
+ 
+    public function viewEditarItemPedido($id) {
+        $item = $this->itenspedidos->buscarItensPorPedido($id);
+        View::render("itenspedidos/edit", ["itempedido" => $item]);
     }
- public function atualizarUsuario(){
-        echo "Atualizar usuario";
+
+   
+    public function viewExcluirItemPedido($id) {
+        $item = $this->itenspedidos->buscarItensPorPedido($id);
+        View::render("itenspedidos/delete", ["itempedido" => $item]);
     }
-    public function deletarUsuario(){
-        echo "Deletar usuario";
+
+    // Métodos auxiliares
+    public function atualizarUsuario() {
+        echo "Atualizar usuário";
+    }
+
+    public function deletarUsuario() {
+        echo "Deletar usuário";
     }  
-
 }
