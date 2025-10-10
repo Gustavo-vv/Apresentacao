@@ -19,12 +19,20 @@ class PedidosController {
         $resultado = $this->pedidos->buscarPedidos();
         return $resultado;
     }   
-
-    public function viewListarPedido() {
-        $dados = $this->pedidos->buscarPedidos();
-        View::render("pedidos/index", ["pedido" => $dados]);
+      public function viewListarPedido(){
+        $dados = $this->pedidos->paginacao();
+        $total = $this->pedidos->totaldePedidos();
+        view::render("pedido/index",
+        [
+        "pedidos"=> $dados['data'],
+         "total_pedidos"=> $total[0],
+         "total_inativos" => 22,
+         "Total_ativos" => 12,
+        'paginacao' => $dados
+    ]
+    );
     }
-
+    
   
     public function viewCriarPedido() {
         View::render("pedidos/create");

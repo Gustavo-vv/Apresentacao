@@ -1,7 +1,7 @@
 <div>Sou o edit</div>
-<form action="/backend/itenspedidos/salvar<?php echo $itenspedidos['id_itens_pedidos']; ?>" method="post">
-    <label for="id_pedido">ID do Pedido:</label>
-    <input type="number" id="id_pedido" value="<?php echo $itenspedidos['id_itens_pedidos']; ?>" name="id_pedido" required>
+<form action="/backend/itenspedidos/atualizar/<?php echo $itenspedidos['id_itens_pedidos']; ?>" method="post">
+    <label for="id_itens_pedidos">ID do Pedido:</label>
+    <input type="number" id="id_itens_pedidos" value="<?php echo $itenspedidos['id_itens_pedidos']; ?>" name="id_itens_pedidos" required>
     <br>
 
     <label for="id_produto">ID do Produto:</label>

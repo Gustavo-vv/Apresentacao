@@ -23,9 +23,18 @@ class ItensPedidosController {
     }   
 
 
-    public function viewListarItemPedido() {
-        $dados = $this->itenspedidos->buscarItensPedidos();
-        View::render("itenspedidos/index", ["itempedido" => $dados]);
+   public function viewListarItemPedido($pagina){
+        $dados = $this->itenspedidos->paginacao($pagina);
+        $total = $this->itenspedidos->totalDeItensPedidos();
+        View::render("itenspedidos/index",
+        [
+        "itenspedidos"=> $dados['data'],
+         "total_itens_pedidos"=> $total[0],
+         "total_inativos" => 22,
+         "Total_ativos" => 12,
+         'paginacao' => $dados
+        ]
+        );
     }
 
     public function viewCriarItemPedido() {
@@ -45,11 +54,11 @@ class ItensPedidosController {
     }
 
     // Métodos auxiliares
-    public function atualizarUsuario() {
+    public function atualizarItensPedidos() {
         echo "Atualizar usuário";
     }
 
-    public function deletarUsuario() {
+    public function deletarItensPedidos() {
         echo "Deletar usuário";
     }  
 }

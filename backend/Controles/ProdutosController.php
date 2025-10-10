@@ -5,16 +5,16 @@ use App\Koketsu\Models\Produtos;
 use App\Koketsu\Database\Database;
 use App\Koketsu\Core\View;
 use App\Koketsu\Core\Redirect;
-use App\Koketsu\Core\FileManager;
+
 
 class ProdutosController {
     public $produtos;
     public $db;
-    public $gerenciarImagem;
+
     public function __construct() {
         $this->db = Database::getInstance();
         $this->produtos = new Produtos($this->db);
-        $this->gerenciarImagem = new FileManager('upload');
+    
 }
 // index|
     public function index(){
@@ -23,8 +23,16 @@ class ProdutosController {
     }   
 
   public function viewlistarProduto(){
-        $dados = $this->produtos->buscarProdutos();
-        view::render("produto/index",["produto" => $dados]);
+        $dados = $this->produtos->paginacao();
+        $total = $this->produtos->totaldeProdutos();
+        view::render("produto/index",
+        ["produto" => $dados['data'],
+        "total_produtos" => $total[0],
+        "total_inativos" => 22,
+        "Total_ativos" => 12,
+        'paginacao' => $dados
+    ]
+    );
     }
 
      public function viewCriarProduto(){
@@ -54,22 +62,19 @@ class ProdutosController {
         ["id"=> $id, "data1"=> $data1, "data2"=> $data2]);
     }
 
-    public function salvarProduto(){
-        if(!empty($erros)){
-            Redirect::redirecionarComMensagem("produtos/criar", "error", implode("<br>", $erros));
-        }
-        $imagem = $this->gerenciarImagem->salvarArquivo($_FILES['imagem'],'produtos');
-        if($this->produtos->inserirProduto(
-        $_POST = ["nome_produtos"],
-        $_POST = ["email_produtos"],
-        $_POST = ["senha_produtos"],
-        $_POST = ["tipo_produtos"],
-        "Ativo",
-        $imagem
-        )){
-            Redirect::redirecionarComMensagem("produto/listar", "success", "Usuário criado com sucesso.");
-        } else {
-            Redirect::redirecionarComMensagem("produto/criar", "error", "Erro ao criar usuário.");
-        }
+   public function salvarProduto() {
+    if ($this->produtos->inserirProduto(
+        $_POST["nome_produtos"],
+        $_POST["descricao_produtos"],
+        $_POST["preco_produtos"],
+        $_POST["estoque_produtos"],
+        "Ativo"
+    )) {
+        Redirect::redirecionarComMensagem("produto/listar", "success", "Produto criado com sucesso.");
+    } else {
+        Redirect::redirecionarComMensagem("produto/criar", "error", "Erro ao criar produto.");
     }
 }
+}
+
+
