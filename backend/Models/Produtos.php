@@ -28,11 +28,9 @@ class Produtos {
     return $stmt->fetchAll(PDO::FETCH_ASSOC);
   }
 
-  // Buscar produto específico pelo ID
-  function buscarProdutoPorId($id) {
+ function buscarProdutoPorId($id) {
     $sql = "SELECT * FROM tbl_produtos
-            WHERE id_produto = :id_produto AND excluido_em IS NULL";
-
+            WHERE id_produto = :id_produto AND excluido_em IS NULL"; 
     $stmt = $this->db->prepare($sql);
     $stmt->bindParam(':id_produto', $id, PDO::PARAM_INT);
     $stmt->execute();

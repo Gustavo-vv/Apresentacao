@@ -27,11 +27,11 @@ class Pedidos {
   }
 
   // Buscar pedido por ID
-  function buscarPedidoPorId($id_pedido) {
+  function buscarPedidoPorId($id) {
     $sql = "SELECT * FROM tbl_pedidos 
-            WHERE id_pedido = :id AND excluido_em IS NULL";
+            WHERE id_pedido = :id_pedido AND excluido_em IS NULL";
     $stmt = $this->db->prepare($sql);
-    $stmt->bindParam(':id', $id_pedido);
+    $stmt->bindParam(':id_pedido', $id, PDO::PARAM_INT);
     $stmt->execute();
     return $stmt->fetch(PDO::FETCH_ASSOC);
   }
