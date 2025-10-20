@@ -10,6 +10,18 @@ class Rotas
         return [ 
              "GET" => [
         // o caminho da URL    o nome do controlle e o metodo do controle 
+        //usuarios
+        "/usuarios" => "UsuarioController@index",
+        "/usuario/criar" => "UsuarioController@viewCriarUsuarios",
+        "/usuario/listar/{pagina}" => "UsuarioController@viewListarUsuarios",
+        "/usuario/editar/{id}" => "UsuarioController@viewEditarUsuarios",
+        "/usuario/excluir/{id}" => "UsuarioController@viewExcluirUsuarios",
+        "/usuario/{id}/relatorio/{data1}/{data2}" => "UsuarioController@relatorioUsuario",
+        '/register' => 'AuthController@register',
+        '/login' => 'AuthController@login',
+        '/logout' => 'AuthController@logout',
+        '/admin/dashboard' => 'Admin\DashboardController@index',
+
         //Itens pedidos
         "/itenspedidos" => "ItensPedidosController@index",
         "/itenspedidos/criar" => "ItensPedidosController@viewCriarItemPedido",
@@ -33,6 +45,12 @@ class Rotas
         "/produto/{id}/relatorio/{data1}/{data2}" => "ProdutosController@relatorioProduto",
     ],
     "POST" => [
+        //usuarios
+        "/usuario/salvar" => "UsuarioController@salvarUsuario",
+       "/usuario/atualizar/{id}" => "UsuarioController@atualizarUsuario",
+       "/usuario/deletar/{id}" => "UsuarioController@deletarUsuario",
+        '/register' => 'AuthController@cadastrarUsuario',
+       '/login' => 'AuthController@authenticar',
         //itens pedidos
        "/itenspedidos/salvar" => "ItensPedidosController@salvarItemPedido",
        "/itenspedidos/atualizar/{id}" => "ItensPedidosController@atualizarItemPedido",
